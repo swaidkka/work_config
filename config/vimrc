@@ -1,0 +1,33 @@
+" Local settings for terminal vi.
+set nocompatible
+
+" Keep context visible when moving around a file.
+set number relativenumber laststatus=2 showmode
+set scrolloff=5 sidescrolloff=8 nowrap
+set splitbelow splitright
+
+" Lowercase searches ignore case. Uppercase searches match exactly.
+set ignorecase smartcase wrapscan showmatch
+set history=200 wildmode=longest,list,full
+set timeoutlen=700 ttimeoutlen=100
+
+" Use four spaces by default and keep existing tabs eight columns wide.
+set autoindent expandtab tabstop=8 shiftwidth=4 softtabstop=4
+set backspace=indent,eol,start
+set listchars=tab:>-,trail:·,extends:>,precedes:<
+
+augroup local_vi_indentation
+  autocmd!
+  autocmd BufNewFile,BufRead Makefile,makefile,GNUmakefile,*.mk,*.mak,Kbuild,Kconfig,Kconfig.*,*.go,*.dts,*.dtsi setlocal noexpandtab tabstop=8 shiftwidth=8 softtabstop=0
+  autocmd BufNewFile,BufRead *.yaml,*.yml setlocal shiftwidth=2 softtabstop=2
+augroup END
+
+" Keep swap files in the user state directory.
+set directory=~/.local/state/vi/swap//,.
+
+" Space-prefixed normal-mode shortcuts.
+nnoremap <Space>w :write<CR>
+nnoremap <Space>q :quit<CR>
+nnoremap <Space>l :set list!<CR>
+nnoremap <Space>z :set wrap!<CR>
+nnoremap <Space>n :set relativenumber!<CR>
